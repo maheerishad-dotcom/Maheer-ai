@@ -63,6 +63,20 @@ export async function loginUser(payload: {
   return data.user;
 }
 
+export async function googleAuthUser(payload: {
+  preferredLanguage?: LanguageCode;
+}): Promise<UserProfile> {
+  const res = await fetch('/api/auth/google', {
+    method: 'POST',
+    headers: JSON_HEADERS,
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await readErrorMessage(res, 'Google authentication failed.'));
+  const data = (await res.json()) as { user: UserProfile };
+  return data.user;
+}
+
 export async function logoutUser(): Promise<void> {
   await fetch('/api/auth/logout', {
     method: 'POST',

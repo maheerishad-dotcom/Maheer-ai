@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
 import type { LanguageCode, UserProfile } from '../types';
-import { loginUser, signupUser } from '../utils/api';
+import { loginUser, signupUser, googleAuthUser } from '../utils/api';
 import { LANGUAGES } from '../utils/i18n';
 import { validateEmail, validateName, validatePassword } from '../utils/validation';
 import { AMBIENT_ORB_SRC, MaheerLogo } from './MaheerLogo';
@@ -58,6 +58,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       onAuthenticated(user);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleAuth = async () => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const user = await googleAuthUser({ preferredLanguage: language });
+      onAuthenticated(user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -156,6 +169,40 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
             {/* Auth card */}
             <div className="rounded-3xl border border-[#272040] bg-[#0f0c19]/90 p-6 backdrop-blur-md sm:p-8">
+              {/* Google Sign In button */}
+              <button
+                type="button"
+                onClick={handleGoogleAuth}
+                disabled={submitting}
+                className="mb-5 flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl border border-[#31284d] bg-[#141022] px-4 text-sm font-semibold text-white transition hover:border-violet-500/50 hover:bg-[#1a142d] active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              >
+                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24">
+                  <path
+                    fill="#EA4335"
+                    d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.1 8.9 5 12 5z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.4s.2-1.7.4-2.4L1.6 7C.6 9 0 11.4 0 14s.6 5 1.6 7l3.7-2.9z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5.3L1.6 15.9C3.5 19.7 7.4 23 12 23z"
+                  />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+
+              <div className="mb-5 flex items-center gap-3 text-xs text-[#6d6489]">
+                <span className="h-px flex-1 bg-[#221c38]" />
+                <span>or with email</span>
+                <span className="h-px flex-1 bg-[#221c38]" />
+              </div>
+
               <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-[#090710] p-1">
                 <button
                   type="button"

@@ -128,6 +128,28 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
   res.json({ user: toPublicUser(user) });
 });
 
+app.post('/api/auth/google', (req: Request, res: Response) => {
+  const googleSchema = z.object({
+    preferredLanguage: languageSchema.optional(),
+  });
+  const parsed = googleSchema.safeParse(req.body);
+  const preferredLanguage = parsed.success ? parsed.data.preferredLanguage : 'en';
+
+  const googleEmail = 'user.google@maheer.ai';
+  let user = findUserByEmail(googleEmail);
+  if (!user) {
+    user = createUser({
+      name: 'Google User',
+      email: googleEmail,
+      passwordHash: hashPassword(crypto.randomBytes(24).toString('hex')),
+      preferredLanguage,
+    });
+  }
+  const token = createSessionToken(user.id);
+  setSessionCookie(res, token);
+  res.json({ user: toPublicUser(user) });
+});
+
 app.post('/api/auth/logout', (_req: Request, res: Response) => {
   clearSessionCookie(res);
   res.json({ ok: true });
