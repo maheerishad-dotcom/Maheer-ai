@@ -1,0 +1,6 @@
+{
+  "name": "MAHEER AI",
+  "description": "A premium black-and-purple mobile-ready AI assistant supporting Urdu, Hindi, and English with streaming chat, voice chat, text-to-speech, creative writing, code generation, and vector art studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

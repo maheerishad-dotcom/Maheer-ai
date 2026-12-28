@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Plus Jakarta Sans", serif;
+  --font-hindi: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #08070d;
+  --color-surface-1: #0f0d17;
+  --color-surface-2: #151221;
+  --color-surface-3: #1d1830;
+  --color-line: #27213d;
+  --color-line-bright: #3d3163;
+  --color-violet-glow: #9333ea;
+  --color-amethyst: #a855f7;
+  --color-iris: #c084fc;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--color-obsidian);
+    color: #f3f0fa;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2f264a transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2f264a;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #483873;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.05;
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+  line-height: 1.75;
+}
+
+.maheer-logo-glow {
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55)) drop-shadow(0 0 42px rgba(124, 58, 237, 0.3));
+}
+
+.maheer-orb-glow {
+  box-shadow:
+    0 0 40px rgba(147, 51, 234, 0.32),
+    0 0 90px rgba(109, 40, 217, 0.2),
+    inset 0 0 28px rgba(192, 132, 252, 0.16);
+}
+
+@keyframes maheer-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes maheer-voice-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+@keyframes maheer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maheer-wave {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-maheer-breathe {
+  animation: maheer-breathe 4.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-maheer-voice-ring {
+  animation: maheer-voice-ring 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-maheer-rise {
+  animation: maheer-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-maheer-wave {
+  transform-origin: center;
+  animation: maheer-wave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-maheer-breathe,
+  .animate-maheer-voice-ring,
+  .animate-maheer-rise,
+  .animate-maheer-wave {
+    animation: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
